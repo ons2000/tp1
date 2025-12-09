@@ -6,4 +6,5 @@ import tn.esprit.tp1.entity.Etudiant;
 
 @Repository
 public interface EtudiantRepository extends JpaRepository<Etudiant,Long> {
+    Etudiant findByCinEtudiant(long cinEtudiant);
 }

@@ -11,7 +11,7 @@ import tn.esprit.tp1.services.IBlocService;
 
 import java.util.List;
 
-@Tag(name = "Gestion Bloc pour l'équipe 4DS9")
+@Tag(name = "Gestion Bloc pour l'équipe 4DS2")
 @RestController
 @AllArgsConstructor
 @RequestMapping("/bloc")

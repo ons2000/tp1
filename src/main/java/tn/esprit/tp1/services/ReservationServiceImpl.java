@@ -10,9 +10,9 @@ import java.util.List;
 
 @Service
 @AllArgsConstructor
-public class ReservationServiceImpl implements IReservationService {  // Retire "abstract"
+public class ReservationServiceImpl implements IReservationService {
 
-    private final ReservationRepository reservationRepository;  // "final" recommandé avec @AllArgsConstructor
+    ReservationRepository reservationRepository;
 
     @Override
     public List<Reservation> retrieveAllReservations() {
@@ -21,8 +21,7 @@ public class ReservationServiceImpl implements IReservationService {  // Retire 
 
     @Override
     public Reservation retrieveReservation(String reservationId) {
-        return reservationRepository.findById(reservationId)
-                .orElse(null); // Évite NoSuchElementException
+        return reservationRepository.findById(reservationId).orElse(null);
     }
 
     @Override
@@ -31,18 +30,18 @@ public class ReservationServiceImpl implements IReservationService {  // Retire 
     }
 
     @Override
-    public Reservation modifyReservation(Reservation reservation) {
-        return reservationRepository.save(reservation);
-    }
-
-    @Override
     public void removeReservation(String reservationId) {
         reservationRepository.deleteById(reservationId);
     }
 
     @Override
+    public Reservation modifyReservation(Reservation reservation) {
+        return reservationRepository.save(reservation);
+    }
+
+    @Override
     public List<Reservation> trouverResSelonDateEtStatus(Date d, boolean b) {
-        // TODO: implémenter plus tard
-        return List.of();
+        return reservationRepository.findByAnneeUniversitaireAndEstValide(d, b);
     }
 }
+

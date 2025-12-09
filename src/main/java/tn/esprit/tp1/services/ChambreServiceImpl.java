@@ -1,58 +1,62 @@
 package tn.esprit.tp1.services;
-
-
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.stereotype.Service;
 import tn.esprit.tp1.entity.Chambre;
+import tn.esprit.tp1.entity.Etudiant;
 import tn.esprit.tp1.entity.TypeChambre;
 import tn.esprit.tp1.Repository.ChambreRepository;
+import tn.esprit.tp1.Repository.EtudiantRepository;
+import tn.esprit.tp1.Repository.UniversiteRepository;
+import org.springframework.scheduling.annotation.Scheduled;
+import org.springframework.stereotype.Service;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
+@Slf4j
 @Service
 @AllArgsConstructor
-@Slf4j
 public class ChambreServiceImpl implements IChambreService {
-
     ChambreRepository chambreRepository;
-
+    EtudiantRepository etudiantRepository;
+    UniversiteRepository universiteRepository;
+    @Override
     public List<Chambre> retrieveAllChambres() {
-        log.info("In Methodo retrieveAllChambres : ");
-        List<Chambre> listC = chambreRepository.findAll();
-        log.info("Out of retrieveAllChambres : ");
-
-        return listC;
-    }
-
-    public Chambre retrieveChambre(Long chambreId) {
-        Chambre c = chambreRepository.findById(chambreId).get();
-        return c;
-    }
-
-    public Chambre addChambre(Chambre c) {
-        Chambre chambre = chambreRepository.save(c);
-        return chambre;
-    }
-
-    public Chambre modifyChambre(Chambre c) {
-        Chambre chambre = chambreRepository.save(c);
-        return c;
+        return chambreRepository.findAll();
     }
 
     @Override
-    public Chambre trouverchambreSelonEtudiant(long Cin) {
-        return null;
+    public Chambre retrieveChambre(Long chambreId) {
+        return chambreRepository.findById(chambreId).orElse(null);
     }
 
+    @Override
+    public Chambre addChambre(Chambre c) {
+        return chambreRepository.save(c);
+    }
+
+    @Override
     public void removeChambre(Long chambreId) {
         chambreRepository.deleteById(chambreId);
     }
 
-
-    public List<Chambre> recupererChambresSelonTyp(TypeChambre tc)
-    {
-        return chambreRepository.findAllByTypeC((tc));
+    @Override
+    public Chambre modifyChambre(Chambre chambre) {
+        return chambreRepository.save(chambre);
     }
 
+    @Override
+    public Chambre trouverchambreSelonEtudiant(long Cin) {
+        Etudiant etudiant = etudiantRepository.findByCinEtudiant(Cin);
+        if (etudiant != null && !etudiant.getReservations().isEmpty()) {
+            return etudiant.getReservations().iterator().next().getChambre();
+        }
+        return null;
+    }
+
+    @Override
+    public List<Chambre> recupererChambresSelonTyp(TypeChambre tc) {
+        return chambreRepository.findAllByTypeC(tc);
+    }
 }
